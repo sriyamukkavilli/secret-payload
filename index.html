@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>A Little Mystery</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23d9647a' d='M16 28C4 20 2 13 5 8c3-4 9-4 11 1c2-5 8-5 11-1c3 5 1 12-11 20z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f1c3c"/><stop offset=".55" stop-color="#5c3150"/><stop offset="1" stop-color="#7d4350"/></linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4632"/><stop offset="1" stop-color="#4d2a24"/></linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232552"/><stop offset="1" stop-color="#5b4a86"/></linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#ffd98a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="vignette" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#12060f" stop-opacity="0"/><stop offset="1" stop-color="#12060f" stop-opacity=".65"/></radialGradient>
+    <linearGradient id="shade" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#ffe6c4" stop-opacity=".2"/><stop offset=".45" stop-color="#ffe6c4" stop-opacity="0"/><stop offset="1" stop-color="#170620" stop-opacity=".34"/></linearGradient>
+    <radialGradient id="shadow"><stop offset="0" stop-color="#0d040c" stop-opacity=".65"/><stop offset="1" stop-color="#0d040c" stop-opacity="0"/></radialGradient>
+    <radialGradient id="warm"><stop offset="0" stop-color="#ffb45e" stop-opacity=".3"/><stop offset="1" stop-color="#ffb45e" stop-opacity="0"/></radialGradient>
+    <radialGradient id="night" cx=".55" cy=".52" r=".72"><stop offset=".25" stop-color="#140a2e" stop-opacity="0"/><stop offset="1" stop-color="#140a2e" stop-opacity=".5"/></radialGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9c4ff" stop-opacity=".2"/><stop offset="1" stop-color="#b9c4ff" stop-opacity="0"/></linearGradient>
+    <pattern id="damask" width="84" height="112" patternUnits="userSpaceOnUse">
+      <path d="M0 0V112M84 0V112" stroke="#160818" stroke-width="10" opacity=".13"/>
+      <g fill="#f3c4b4" opacity=".1"><path d="M42 14q14 18 0 34q-14-16 0-34M42 48q22-10 26 10q-16 8-26-10M42 48q-22-10-26 10q16 8 26-10M42 52l6 22l-6 12l-6-12Z"/><circle cx="42" cy="96" r="4"/><path d="M0 66q10 12 0 24q-10-12 0-24M84 66q10 12 0 24q-10-12 0-24"/></g>
+    </pattern>
+    <pattern id="paper" width="70" height="90" patternUnits="userSpaceOnUse"><path d="M35 20q9 12 0 22q-9-10 0-22M0 65q9 12 0 22M70 65q-9 12 0 22" fill="#ffd9c0" opacity=".09"/></pattern>
+  </defs>
+</svg>
+
+<section id="login">
+  <div id="loginCard">
+    <div class="keyhole"><span></span></div>
+    <h1>A Little Mystery</h1>
+    <p class="sub">"Someone has left you a little adventure..."</p>
+    <form id="loginForm" autocomplete="off">
+      <label>Username<input id="user" required autocapitalize="none" spellcheck="false"></label>
+      <label>Password<input id="pass" type="password" required></label>
+      <button class="primary" type="submit">Unlock</button>
+    </form>
+    <p id="loginMsg" role="alert"></p>
+  </div>
+</section>
+
+<main id="game" class="hidden">
+  <div id="stage">
+    <div id="sceneWrap"><svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet"></svg></div>
+  </div>
+  <div id="hud">
+    <div id="objectives"><b>The Little Things</b><ol id="objList"></ol></div>
+    <div id="tools">
+      <button id="hintBtn" title="Hint Panel" aria-label="Hint Panel">💡 Hint</button>
+      <button id="soundBtn" title="Sound" aria-label="Sound">🔇</button>
+      <button id="restartBtn" title="Restart" aria-label="Restart">↺</button>
+    </div>
+    <button id="backBtn" class="hidden">← Back to room</button>
+    <div id="toast" aria-live="polite"></div>
+    <div id="selBar" class="hidden"><span id="selName"></span><button id="inspectBtn">Inspect</button><button id="cancelBtn">✕</button></div>
+  </div>
+  <div id="talk">
+    <div id="dialogue" class="hidden" role="status"><div id="portrait"></div><div><b id="speaker"></b><p id="line"></p><div id="herActs" class="hidden"></div></div><span class="more">▸</span></div>
+  </div>
+  <nav id="inventory" aria-label="Inventory"></nav>
+</main>
+
+<div id="modal" class="hidden"><div class="box"><button id="modalClose" aria-label="Close">✕</button><div id="modalBody"></div></div></div>
+<div id="ending" class="hidden"></div>
+
+<script src="js/config.js"></script>
+<script src="js/art.js"></script>
+<script src="js/views.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
